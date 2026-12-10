@@ -12,19 +12,26 @@ public class Main {
         System.out.println("______________________");
         System.out.println("Guess the number between 1 and 10: ");
 
-        while(!scanner.hasNextInt()){
-            System.out.println("Ivalid input! Please enter a number.");
-            scanner.next(); //Discard invalid input
-        }
+        while(true){
+            if(scanner.hasNextInt()){
+                int number = scanner.nextInt();
 
-        int number = scanner.nextInt();
-
-        if(x == number){
-            System.out.println("Congratularions! You've guessed the number corectlly!");
-        }else if(x > number){
-            System.out.println("Sorry! Your guess is too low. The correct number was " + x + ". Try again!");
-        }else if(x < number){
-            System.out.println("Sorry! Your guess is too high. The correct number was " + x + ". Try again!");
+                if(number >= 1 && number <= 10){
+                    if(x == number){
+                        System.out.println("Congratularions! You've guessed the number corectlly!");
+                    }else if(x > number){
+                        System.out.println("Sorry! Your guess is too low. The correct number was " + x + ". Try again!");
+                    }else if(x < number){
+                        System.out.println("Sorry! Your guess is too high. The correct number was " + x + ". Try again!");
+                    }
+                    break;
+                }else{
+                    System.out.println("Please enter a number between 1 and 10!");
+                }
+            }else{
+                System.out.println("Ivalid input! Please enter a number.");
+                scanner.next(); //Discard invalid input
+            }
         }
         
         
