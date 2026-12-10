@@ -9,15 +9,22 @@ public class Main {
         int x = random.nextInt(1, 11);
 
         System.out.println("The Number Guessing Game!");
+        System.out.println("______________________");
         System.out.println("Guess the number between 1 and 10: ");
+
+        while(!scanner.hasNextInt()){
+            System.out.println("Ivalid input! Please enter a number.");
+            scanner.next(); //Discard invalid input
+        }
+
         int number = scanner.nextInt();
 
         if(x == number){
             System.out.println("Congratularions! You've guessed the number corectlly!");
         }else if(x > number){
-            System.out.println("Sorry! Your guess is too low. The correct number was " + x);
+            System.out.println("Sorry! Your guess is too low. The correct number was " + x + ". Try again!");
         }else if(x < number){
-            System.out.println("Sorry! Your guess is too high. The correct number was " + x);
+            System.out.println("Sorry! Your guess is too high. The correct number was " + x + ". Try again!");
         }
         
         
