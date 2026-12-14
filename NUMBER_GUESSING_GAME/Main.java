@@ -10,29 +10,37 @@ public class Main {
 
         System.out.println("The Number Guessing Game!");
         System.out.println("______________________");
-        System.out.println("Guess the number between 1 and 10: ");
+        System.out.println("Guess the number between 1 and 10.");
 
-        while(true){
-            if(scanner.hasNextInt()){
-                int number = scanner.nextInt();
+        for(int i = 1; i <= 5; i++){
+            System.out.println("Attempt " + i + " of 5. Enter your guess:");
 
-                if(number >= 1 && number <= 10){
-                    if(x == number){
-                        System.out.println("Congratularions! You've guessed the number corectlly!");
-                    }else if(x > number){
-                        System.out.println("Sorry! Your guess is too low. The correct number was " + x + ". Try again!");
-                    }else if(x < number){
-                        System.out.println("Sorry! Your guess is too high. The correct number was " + x + ". Try again!");
+            while(true){
+                if(scanner.hasNextInt()){
+                    int number = scanner.nextInt();
+
+                    if(number >= 1 && number <= 10){
+                        if(x == number){
+                            System.out.println("Congratularions! You've guessed the number corectlly!");
+                        }else if(x > number){
+                            System.out.println("Sorry! Your guess is too low. Try again!");
+                        }else if(x < number){
+                            System.out.println("Sorry! Your guess is too high. Try again!");
+                        }
+                        break;
+                    }else{
+                        System.out.println("Please enter a number between 1 and 10!");
                     }
-                    break;
                 }else{
-                    System.out.println("Please enter a number between 1 and 10!");
+                    System.out.println("Ivalid input! Please enter a number.");
+                    scanner.next(); //Discard invalid input
                 }
-            }else{
-                System.out.println("Ivalid input! Please enter a number.");
-                scanner.next(); //Discard invalid input
             }
         }
+
+        System.out.println("The correct number was " + x + "!");
+
+        scanner.close();
         
         
     }
